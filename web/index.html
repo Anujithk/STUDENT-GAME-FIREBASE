@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1120" />
+    <title>OpenWorld 3D — Browser Prototype</title>
+    <link data-trunk rel="css" href="mobile.css" />
+    <link data-trunk rel="copy-dir" href="../assets" />
+    <link data-trunk rel="rust" href="../Cargo.toml" />
+</head>
+<body>
+    <main id="game-root">
+        <canvas id="game-canvas" tabindex="0"></canvas>
+
+        <div id="loading-overlay" role="status" aria-live="polite">
+            <div class="loading-card">
+                <div class="spinner" aria-hidden="true"></div>
+                <h1>OPENWORLD 3D</h1>
+                <p id="loading-status">Initializing WebAssembly &amp; 3D Renderer…</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const overlay = document.getElementById("loading-overlay");
+            const statusEl = document.getElementById("loading-status");
+
+            window.addEventListener("bevy-ready", () => {
+                if (!overlay) return;
+                overlay.classList.add("is-hidden");
+                window.setTimeout(() => {
+                    overlay.remove();
+                }, 400);
+            });
+
+            window.addEventListener("TrunkApplicationStarted", () => {
+                if (statusEl) {
+                    statusEl.textContent = "Starting Bevy 3D World…";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
